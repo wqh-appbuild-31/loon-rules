@@ -30,3 +30,6 @@ DOMAIN-SUFFIX,hongguo.com,DIRECT
 DOMAIN-SUFFIX,hongguo.douyin.com,DIRECT
 DOMAIN-SUFFIX,byteimg.com,DIRECT
 DOMAIN-SUFFIX,pstatp.com,DIRECT
+# 2026-11-30 iPadn 安装不弹窗修复（官方 README 明示）：一键安装/本机证书的清单服务走代理时系统安装窗不弹，必须直连
+DOMAIN-SUFFIX,palera.in,DIRECT
+DOMAIN,ipadn.localtest.me,DIRECT
