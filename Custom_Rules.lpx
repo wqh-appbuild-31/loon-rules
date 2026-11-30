@@ -1,5 +1,5 @@
-#!name = 自定规则（王启航）
-#!desc = 最近更新：2026-11-30 16:34 补 hongguo-lite 红果规则 8 条。今日历次：15:43 红果 hgdj 14 条、16:08 iPadn 安装直连 2 条。按王启航指令维护的零散规则合集；订阅一次，以后在 Loon 里点更新即可同步新规则。
+#!name = 自定规则
+#!desc = 最近更新：2026-11-30 20:07 新增喜马拉雅去广告 6 条。今日历次：16:34 红果 lite 补强 8 条、16:08 iPadn 安装直连 2 条、15:43 红果 hgdj 14 条。个人维护的零散规则合集；订阅一次，以后在 Loon 里点更新即可同步新规则。
 #!author = Muse
 
 [General]
@@ -43,3 +43,10 @@ DOMAIN-SUFFIX,pstatp.com,DIRECT
 # 2026-11-30 iPadn 安装不弹窗修复（官方 README 明示）：一键安装/本机证书的清单服务走代理时系统安装窗不弹，必须直连
 DOMAIN-SUFFIX,palera.in,DIRECT
 DOMAIN,ipadn.localtest.me,DIRECT
+# 2026-11-30 喜马拉雅去广告（源自可莉喜马拉雅插件的规则部分；其 MitM 改写部分费电，未收）
+DOMAIN-SUFFIX,adse.ximalaya.com,REJECT
+DOMAIN-SUFFIX,adse-v2.ximalaya.com,REJECT
+DOMAIN-SUFFIX,adsehera.ximalaya.com,REJECT
+DOMAIN-SUFFIX,adse.wsa.ximalaya.com,REJECT
+DOMAIN-SUFFIX,adbehavior.ximalaya.com,REJECT
+DOMAIN-SUFFIX,adbehavior.wsa.ximalaya.com,REJECT
