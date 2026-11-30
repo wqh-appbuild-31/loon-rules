@@ -15,3 +15,18 @@ DOMAIN,yunbusiness.ccb.com,DIRECT
 DOMAIN,msmp.abchina.com.cn,REJECT
 # 2026-11-18 补回 AI2 原有规则：Google 钉死走美国后备（原稿在本地规则里，他在用配置里缺这一条）
 DOMAIN-SUFFIX,google.com,美国后备
+# 2026-11-30 红果短剧广告拦截（源自 Tartarus2014 hgdj.lpx，纯规则零耗电；原版 zijieapi.com 整段拦截已剔除，防误伤抖音）
+DOMAIN-SUFFIX,hongguoapp.com,REJECT
+DOMAIN-SUFFIX,hongguosdk.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-KEYWORD,ad-union-sdk,REJECT
+DOMAIN-KEYWORD,be-pack,REJECT
+DOMAIN-KEYWORD,hongguo.ad,REJECT
+DOMAIN-SUFFIX,ad.pangle.cn,REJECT
+DOMAIN-SUFFIX,ad.pangolin.cn,REJECT
+DOMAIN-KEYWORD,tnc.snssdk,REJECT
+DOMAIN-SUFFIX,hongguo.com,DIRECT
+DOMAIN-SUFFIX,hongguo.douyin.com,DIRECT
+DOMAIN-SUFFIX,byteimg.com,DIRECT
+DOMAIN-SUFFIX,pstatp.com,DIRECT
