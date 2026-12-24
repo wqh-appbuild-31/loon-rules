@@ -1,5 +1,5 @@
 #!name = 自定规则
-#!desc = 最近更新：2026-12-24 新增番茄小说去广告 16 条；删除喜马拉雅与 iPadn 规则。个人维护的零散规则合集；订阅一次，以后在 Loon 里点更新即可同步新规则。
+#!desc = 最近更新：2026-12-24 新增番茄小说去广告全量（规则+章末改写+MitM）；删除喜马拉雅与 iPadn 规则。个人维护的零散规则合集；订阅一次，以后在 Loon 里点更新即可同步新规则。
 #!author = Muse
 
 [General]
@@ -41,7 +41,7 @@ DOMAIN-SUFFIX,hongguo.douyin.com,DIRECT
 DOMAIN-SUFFIX,byteimg.com,DIRECT
 DOMAIN-SUFFIX,pstatp.com,DIRECT
 
-# 2026-12-24 番茄小说去广告（源自 fmz200/wool_scripts FanQieNovel 模块 2026-11-11 版的规则部分；其 URL Rewrite/MitM 章末广告部分费电，未收）
+# 2026-12-24 番茄小说去广告（源自 fmz200/wool_scripts FanQieNovel 模块 2026-11-11 版的规则部分；含 URL Rewrite/MitM 章末广告部分，用户已授权）
 DOMAIN,i-lq.snssdk.com,REJECT
 DOMAIN,is-lq.snssdk.com,REJECT
 DOMAIN,ug-sinfonlinea.bytedance.com,REJECT
@@ -58,3 +58,22 @@ DOMAIN,api.iegadp.qq.com,REJECT
 DOMAIN-SUFFIX,novelapp.ixigua.com,REJECT
 DOMAIN-SUFFIX,default.ixigua.com,REJECT
 DOMAIN-SUFFIX,byteorge.com,REJECT
+
+[Rewrite]
+# 2026-12-24 番茄小说章末广告改写（fmz200 FanQieNovel 模块的 URL Rewrite 部分，用户已授权全量加入）
+^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ - reject
+^https?:\/\/.+\.pglstatp-toutiao\.com\/.+\/toutiao\.mp4 - reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/(ad-app-package|ad)\/.+ - reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/web\.business\.image\/.+ - reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/obj\/ad-pattern\/renderer - reject
+^https?:\/\/gurd\.snssdk\.com\/src\/server\/v3\/package - reject
+^https?:\/\/.+\.byteimg.com/tos-cn-i-1yzifmftcy\/(.+)-jpeg\.jpeg - reject
+^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from\=ad - reject
+^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track_log\/src\/.+ - reject
+^https?:\/\/.+\.snssdk\.com\/video\/play\/1\/toutiao\/.+\/mp4 - reject
+^https?:\/\/.+\.snssdk.com\/api\/ad\/.+ - reject
+^https?:\/\/.+\.byteimg\.com\/ad-app-package - reject
+^https?:\/\/.+\.byteimg\.com\/web\.business\.image - reject
+
+[Mitm]
+hostname = %APPEND% *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao.*, *.pstatp.com, *.pstatp.com.*, *.pglstatp-toutiao.com.*, *.pglstatp-toutiao.com, gurd.snssdk.com, gurd.snssdk.com.*, i-lq.snssdk.com, i-lq.snssdk.com.*, *default.ixigua.com
