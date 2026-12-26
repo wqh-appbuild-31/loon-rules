@@ -1,5 +1,5 @@
 #!name = 自定规则
-#!desc = 最近更新：2026-12-24 新增番茄小说去广告全量（规则+章末改写+MitM）；删除喜马拉雅与 iPadn 规则。个人维护的零散规则合集；订阅一次，以后在 Loon 里点更新即可同步新规则。
+#!desc = 最近更新：2026-12-26 新增 AvPlay 分流（javrocket 域名走香港后备，日本节点被地区拦截）；2026-12-24 新增番茄小说去广告全量（规则+章末改写+MitM）；删除喜马拉雅与 iPadn 规则。个人维护的零散规则合集；订阅一次，以后在 Loon 里点更新即可同步新规则。
 #!author = Muse
 
 [General]
@@ -58,6 +58,10 @@ DOMAIN,api.iegadp.qq.com,REJECT
 DOMAIN-SUFFIX,novelapp.ixigua.com,REJECT
 DOMAIN-SUFFIX,default.ixigua.com,REJECT
 DOMAIN-SUFFIX,byteorge.com,REJECT
+
+# 2026-12-26 AvPlay 分流：接口域名走日本节点被按地区拦截（版权限制），改走香港后备
+DOMAIN-SUFFIX,javrocket.top,香港后备
+DOMAIN-KEYWORD,javrocket,香港后备
 
 [Rewrite]
 # 2026-12-24 番茄小说章末广告改写（fmz200 FanQieNovel 模块的 URL Rewrite 部分，用户已授权全量加入）
