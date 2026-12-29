@@ -1,5 +1,5 @@
 #!name = 自定规则
-#!desc = 最近更新：2026-12-26 删除 AvPlay 分流规则（不用了）；2026-12-24 新增番茄小说去广告全量（规则+章末改写+MitM）；删除喜马拉雅与 iPadn 规则。个人维护的零散规则合集；订阅一次，以后在 Loon 里点更新即可同步新规则。
+#!desc = 最近更新：2026-12-29 新增 challenges.cloudflare.com 直连（修复 Cloudflare 安全验证被代理/MitM 拦截）；2026-12-26 删除 AvPlay 分流规则（不用了）；2026-12-24 新增番茄小说去广告全量（规则+章末改写+MitM）；删除喜马拉雅与 iPadn 规则。个人维护的零散规则合集；订阅一次，以后在 Loon 里点更新即可同步新规则。
 #!author = Muse
 
 [General]
@@ -7,8 +7,13 @@
 # 单独钉死跳过代理 + 真实 IP，不依赖 BankDirect 的版本（BankDirect 最新版已用 *.ccb.com 覆盖，此处做双保险）
 skip-proxy = %APPEND% yunbusiness.ccb.com
 always-real-ip = %APPEND% yunbusiness.ccb.com
+# 2026-12-29 Cloudflare 安全验证域名跳过代理 + 真实 IP，避免验证脚本被代理节点/MitM 拦截
+skip-proxy = %APPEND% challenges.cloudflare.com
+always-real-ip = %APPEND% challenges.cloudflare.com
 
 [Rule]
+# 2026-12-29 Cloudflare 安全验证直连（吹雪云等站点人机验证打不开）
+DOMAIN,challenges.cloudflare.com,DIRECT
 # 2026-11-21 建行生活探针域名直连（与上面 [General] 配合）
 DOMAIN,yunbusiness.ccb.com,DIRECT
 # 2026-11-15 农行检测：拦截农行安全检测上报域名（须排在 BankDirect 插件上面才生效）
